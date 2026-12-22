@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYROX 運動傷害預防研習｜TUMAZ FIT</title>
+<meta property="og:title" content="HYROX 運動傷害預防研習｜TUMAZ FIT">
+<meta property="og:description" content="01/16（六）09:30–16:30｜講師 阮彥鈞 物理治療師｜限額 15 人">
+<style>
+  html,body{margin:0;height:100%;background:#121519;color:#ECEDEB;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+  .ld{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:16px;letter-spacing:.06em}
+  .sp{width:36px;height:36px;border:4px solid #2C323A;border-top-color:#C42F28;border-radius:50%;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  a{color:#E0463E}
+</style>
+</head>
+<body>
+<div class="ld" id="ld"><div class="sp"></div><div>報名表載入中…</div></div>
+<script>
+// 報名表本體放在 Apps Script，這裡只負責載入（IG 內建瀏覽器打不開 Apps Script 網頁）
+// 改表單內容只要改 Apps Script 的 Index.html 再部署，這個檔案不用動。
+var API = 'https://script.google.com/macros/s/AKfycbwd08hcTEog1NiUTbABg5EsxxmdHx8w_p2C3C5UC0cAo_HrrAhJptxr15Bcjjmo6BG0/exec';
+function fail() {
+  document.getElementById('ld').innerHTML = '<div>載入失敗，請重新整理頁面</div><a href="' + API + '">或點這裡開啟報名表</a>';
+}
+fetch(API + '?page=raw')
+  .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+  .then(function (html) {
+    if (html.indexOf('window.API_URL') < 0) throw 0;
+    document.open(); document.write(html); document.close();
+  })
+  .catch(fail);
+</script>
+</body>
+</html>
